@@ -36,7 +36,8 @@ input,textarea{user-select:text}
 html,body{min-height:100%;font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 body{min-height:100dvh;overflow-x:hidden;position:relative}
 
-/* ===== AURORA ===== */
+/* ===== BG LAYERS ===== */
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;opacity:.16;pointer-events:none}
 .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .aurora:before,.aurora:after{content:'';position:absolute;border-radius:50%;filter:blur(80px);opacity:.75;animation:auroraMove 16s ease-in-out infinite alternate}
 .aurora:before{width:80vw;height:80vw;background:radial-gradient(circle,rgba(124,58,237,.45),transparent 68%);left:-24vw;top:-26vw}
@@ -45,30 +46,31 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
 .aurora4{position:absolute;width:55vw;height:55vw;border-radius:50%;filter:blur(80px);opacity:.5;background:radial-gradient(circle,rgba(139,92,246,.42),transparent 68%);right:5vw;top:-8vh;animation:auroraMove 24s ease-in-out infinite alternate}
 @keyframes auroraMove{0%{transform:translate(0,0) scale(1)}100%{transform:translate(6vw,5vh) scale(1.18)}}
 
-/* ===== SPOTLIGHT ===== */
-.spotlight{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,20%),rgba(124,58,237,.1),transparent 65%);transition:background .15s ease-out}
-
-/* ===== GRID ===== */
+.spotlight{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,20%),rgba(124,58,237,.09),transparent 65%);transition:background .15s ease-out}
 .gridwash{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(124,58,237,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,.05) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse at 50% 40%,black,transparent 78%)}
 
 /* ===== LAYOUT ===== */
-.wrap{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:clamp(16px,3vw,32px) max(14px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right));gap:18px;max-width:560px;margin:0 auto;width:100%}
+.wrap{position:relative;z-index:3;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:clamp(16px,3vw,32px) max(14px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right));gap:18px;max-width:560px;margin:0 auto;width:100%}
 
 /* ===== HEADER ===== */
 .top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px}
 .brand{display:flex;align-items:center;gap:10px}
-.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--cyan));display:grid;place-items:center;color:#fff;font:800 18px var(--display);box-shadow:0 8px 24px var(--glow-v);position:relative;overflow:hidden}
-.brand-shine{position:absolute;top:0;left:-150%;width:70%;height:100%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);animation:shineSweep 3.2s ease-in-out infinite}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--cyan));display:grid;place-items:center;color:#fff;box-shadow:0 8px 24px var(--glow-v);position:relative;overflow:hidden}
+.brand-mark svg{width:20px;height:20px;position:relative;z-index:1}
+.brand-shine{position:absolute;top:0;left:-150%;width:70%;height:100%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);animation:shineSweep 3s ease-in-out infinite}
 @keyframes shineSweep{0%{left:-150%}45%{left:160%}100%{left:160%}}
 .brand-txt{font:800 17px var(--display);letter-spacing:.6px;line-height:1}
 .brand-sub{font-size:8px;font-weight:800;letter-spacing:2.4px;color:var(--muted);margin-top:4px;text-transform:uppercase}
-.status{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.22);color:#059669;font-size:8.5px;font-weight:900;letter-spacing:1px;white-space:nowrap;transition:.3s}
-.status .dot{width:7px;height:7px;border-radius:50%;background:var(--green);position:relative;flex-shrink:0}
-.status .dot:after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1.5px solid var(--green);animation:ringPulse 1.8s ease-out infinite}
-@keyframes ringPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2);opacity:0}}
+
+/* ===== STATUS PULSE (2 SPAN - RELIABLE) ===== */
+.status{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.22);color:#059669;font-size:8.5px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.dot-wrap{position:relative;width:9px;height:9px;flex-shrink:0}
+.dot-core{position:absolute;inset:1px;border-radius:50%;background:var(--green)}
+.dot-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--green);animation:dotPulse 1.8s ease-out infinite}
+@keyframes dotPulse{0%{transform:scale(.5);opacity:.95}100%{transform:scale(2.4);opacity:0}}
 .status.off{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.24);color:var(--red)}
-.status.off .dot{background:var(--red)}
-.status.off .dot:after{border-color:var(--red)}
+.status.off .dot-core{background:var(--red)}
+.status.off .dot-ring{border-color:var(--red)}
 
 /* ===== INTRO ===== */
 .intro{width:100%;text-align:center;padding:8px 4px 2px;position:relative}
@@ -113,7 +115,7 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
 @keyframes curBlink{50%{opacity:0}}
 
 /* ===== TIMER ===== */
-.timer{margin:2px auto 0;position:relative;display:none;align-items:center;justify-content:center;width:82px;height:82px}
+.timer{margin:2px auto 0;position:relative;display:none;align-items:center;justify-content:center;width:86px;height:86px}
 .timer.show{display:inline-flex}
 .timer svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .timer .bg{fill:none;stroke:rgba(124,58,237,.12);stroke-width:3.5}
@@ -157,9 +159,7 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
 .act-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px}
 .act-title{display:flex;align-items:center;gap:8px;font:800 10px var(--display);letter-spacing:1.2px;color:var(--ink);text-transform:uppercase}
 .act-title:before{content:'';width:14px;height:1.5px;background:var(--violet)}
-.live-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);color:#059669;font-size:7.5px;font-weight:900;letter-spacing:.8px}
-.live-pill .ldot{width:6px;height:6px;border-radius:50%;background:var(--green);position:relative;flex-shrink:0}
-.live-pill .ldot:after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1.5px solid var(--green);animation:ringPulse 1.8s ease-out infinite}
+.live-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:999px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);color:#059669;font-size:7.5px;font-weight:900;letter-spacing:.8px}
 .act-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .stat{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
 .stat:active{transform:scale(.94)}
@@ -182,15 +182,13 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
 .chart-tip{position:absolute;top:-2px;left:50%;transform:translateX(-50%) translateY(-100%);background:var(--ink);color:#fff;font:700 8.5px var(--mono);padding:5px 9px;border-radius:7px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;z-index:5}
 .chart-tip.show{opacity:1}
 
-/* ===== TICKER (FIXED MARQUEE) ===== */
-.ticker{margin-top:12px;padding:0;border-radius:10px;background:rgba(124,58,237,.055);border:1px solid var(--line);overflow:hidden;position:relative;height:36px;display:flex;align-items:center}
-.ticker:before,.ticker:after{content:'';position:absolute;top:0;bottom:0;width:24px;z-index:2;pointer-events:none}
-.ticker:before{left:0;background:linear-gradient(90deg,rgba(248,246,255,1),transparent)}
-.ticker:after{right:0;background:linear-gradient(270deg,rgba(248,246,255,1),transparent)}
-.ticker-ico{position:absolute;left:10px;z-index:3;display:flex;align-items:center;color:var(--violet);pointer-events:none}
+/* ===== TICKER (FIXED - NO CUT) ===== */
+.ticker{margin-top:12px;padding:9px 12px;border-radius:10px;background:rgba(124,58,237,.055);border:1px solid var(--line);overflow:hidden;position:relative;display:flex;align-items:center;gap:8px}
+.ticker-ico{display:flex;align-items:center;color:var(--violet);flex-shrink:0}
 .ticker-ico svg{width:14px;height:14px}
-.ticker-track{display:inline-flex;white-space:nowrap;will-change:transform;animation:marquee 20s linear infinite;padding-left:32px}
-.ticker-track span{font-size:9.5px;font-weight:700;color:var(--ink2);padding-right:36px}
+.ticker-view{flex:1;overflow:hidden;position:relative;height:16px}
+.ticker-track{display:inline-flex;white-space:nowrap;will-change:transform;animation:marquee 18s linear infinite}
+.ticker-track span{font-size:9.5px;font-weight:700;color:var(--ink2);padding-right:40px}
 @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
 /* ===== FOOTER ===== */
@@ -247,7 +245,9 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
 }
 </style>
 </head>
+
 <body>
+<canvas id="bgCanvas"></canvas>
 <div class="aurora"><div class="aurora3"></div><div class="aurora4"></div></div>
 <div class="spotlight" id="spotlight"></div>
 <div class="gridwash"></div>
@@ -296,7 +296,7 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
   <header class="top">
     <div class="brand">
       <div class="brand-mark">
-        B
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/><line x1="13.5" y1="5" x2="10.5" y2="19"/></svg>
         <span class="brand-shine"></span>
       </div>
       <div>
@@ -305,7 +305,7 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
       </div>
     </div>
     <div class="status" id="statusBadge">
-      <span class="dot"></span>
+      <span class="dot-wrap"><span class="dot-ring"></span><span class="dot-core"></span></span>
       <span id="statusText">ONLINE</span>
     </div>
   </header>
@@ -366,7 +366,10 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
   <section class="activity" aria-label="Getkey activity">
     <div class="act-head">
       <div class="act-title">Getkey Activity</div>
-      <div class="live-pill"><span class="ldot"></span>LIVE</div>
+      <div class="live-pill">
+        <span class="dot-wrap"><span class="dot-ring"></span><span class="dot-core"></span></span>
+        LIVE
+      </div>
     </div>
 
     <div class="act-stats">
@@ -381,7 +384,9 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
       <span class="ticker-ico">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
       </span>
-      <div class="ticker-track" id="tickerTrack"><span id="tickerTxt">Memuat aktivitas terbaru...</span></div>
+      <div class="ticker-view">
+        <div class="ticker-track" id="tickerTrack"><span id="tickerTxt">Memuat aktivitas terbaru...</span><span>Memuat aktivitas terbaru...</span></div>
+      </div>
     </div>
   </section>
 
@@ -408,7 +413,25 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onloadTurnstile" async defer></script>
 <script>
-/* ===== SPOTLIGHT FOLLOW ===== */
+/* ===== BG CANVAS PARTIKEL ===== */
+(function(){
+  var c=document.getElementById('bgCanvas'),ctx=c.getContext('2d'),pts=[],W,H;
+  function rs(){W=c.width=innerWidth;H=c.height=innerHeight}
+  rs();addEventListener('resize',rs);
+  for(var i=0;i<35;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.5});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fillStyle='rgba(124,58,237,.55)';ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ===== SPOTLIGHT ===== */
 (function(){
   var sp=document.getElementById('spotlight');
   function move(x,y){sp.style.setProperty('--mx',x+'px');sp.style.setProperty('--my',y+'px')}
@@ -433,14 +456,13 @@ var IC={
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
   copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
   arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
-  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
   lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
   spinner:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>'
 };
 
 /* ===== DOM ===== */
 var $keyBox=document.getElementById('keyBox'),$keyVal=document.getElementById('keyValue'),$keyTimer=document.getElementById('keyTimer'),$btnGet=document.getElementById('btnGet'),$btnCopy=document.getElementById('btnCopy'),$btnNew=document.getElementById('btnNew'),$infoTxt=document.getElementById('infoTxt'),$turnstileBox=document.getElementById('turnstileBox'),$toast=document.getElementById('toast'),$step1=document.getElementById('step1'),$step2=document.getElementById('step2'),$timer=document.getElementById('timer'),$timerFg=document.getElementById('timerFg'),$timerTxt=document.getElementById('timerTxt'),$term=document.getElementById('term'),$status=document.getElementById('statusBadge'),$statusTxt=document.getElementById('statusText');
-var curKey='',tsWidget=null,curStep=1,cdInt=null,curToken='',RING=251.2,isExistingKey=false;
+var curKey='',tsWidget=null,curStep=1,cdInt=null,curToken='',RING=251.2;
 
 function toast(msg,isErr){
   $toast.innerHTML=(isErr?IC.lock:IC.check)+'<span>'+msg+'</span>';
@@ -456,7 +478,7 @@ function renderTS(){var el=document.getElementById('cf-turnstile');if(window.tur
 function tsOK(token){curToken=token||'';if(curStep===1){$turnstileBox.style.display='none';$btnGet.style.display='flex';setInfo(IC.check+'<span>Verification complete. Click CONTINUE.</span>')}else if(curStep===2){$turnstileBox.style.display='none';setInfo(IC.check+'<span>Final verification complete!</span>');doGen()}}
 
 function resetToStart(){
-  curStep=1;curToken='';isExistingKey=false;
+  curStep=1;curToken='';
   $step1.className='step-dot on';$step2.className='step-dot';
   $turnstileBox.style.display='flex';
   $btnGet.style.display='none';$btnGet.disabled=false;
@@ -476,34 +498,33 @@ async function checkMaintenanceAndBroadcast(){try{var r=await fetchTimeout(CONFI
 /* ===== SESSION ===== */
 async function checkSession(){
   var flowToken=localStorage.getItem(FLOW_TOKEN_KEY);
-  if(flowToken){try{var r=await fetchTimeout(FLOW_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'verify',fp:FP_ID,token:flowToken,referrer:document.referrer||"",is_desktop:IS_DESKTOP})});var d=await r.json();if(d.ok){localStorage.removeItem(FLOW_TOKEN_KEY);curStep=2;$step1.className='step-dot done';$step2.className='step-dot on';$turnstileBox.style.display='flex';$btnGet.style.display='none';setInfo(IC.lock+'<span>Complete the final verification to get your key.</span>');if(window.turnstile){if(tsWidget!==null)turnstile.reset(tsWidget);else renderTS()}return}else{if(d.error&&d.error.indexOf("Too fast")===-1)localStorage.removeItem(FLOW_TOKEN_KEY)}}catch(e){}}
+  if(flowToken){try{var r=await fetchTimeout(FLOW_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'verify',fp:FP_ID,token:flowToken,referrer:document.referrer||"",is_desktop:IS_DESKTOP})});var d=await r.json();if(d.ok){localStorage.removeItem(FLOW_TOKEN_KEY);curStep=2;$step1.className='step-dot done';$step2.className='step-dot on';$turnstileBox.style.display='flex';$btnGet.style.display='none';$btnCopy.style.display='none';$btnNew.style.display='none';setInfo(IC.lock+'<span>Complete the final verification to get your key.</span>');if(window.turnstile){if(tsWidget!==null)turnstile.reset(tsWidget);else renderTS()}return}else{if(d.error&&d.error.indexOf("Too fast")===-1)localStorage.removeItem(FLOW_TOKEN_KEY)}}catch(e){}}
   var existingKey=localStorage.getItem(USER_K);
-  if(existingKey){try{var r2=await fetchTimeout(EXISTING_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:existingKey})});var d2=await r2.json();if(d2.ok&&d2.expires_at){var expMs=new Date(d2.expires_at).getTime();curKey=existingKey;isExistingKey=true;showKey(existingKey,expMs);return}}catch(e){}localStorage.removeItem(USER_K)}
+  if(existingKey){try{var r2=await fetchTimeout(EXISTING_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:existingKey})});var d2=await r2.json();if(d2.ok&&d2.expires_at){var expMs=new Date(d2.expires_at).getTime();curKey=existingKey;showKey(existingKey,expMs);return}}catch(e){}localStorage.removeItem(USER_K)}
 }
 
-/* ===== BUTTON FLOW ===== */
+/* ===== BUTTON FLOW (CONTINUE CUMA STEP 1) ===== */
 $btnGet.onclick=async function(){
-  if(curStep===1){
-    $btnGet.disabled=true;$btnGet.innerHTML=IC.spinner+'<span>PREPARING...</span>';setInfo(IC.spinner+'<span>Preparing...</span>');
-    try{
-      var r=await fetchTimeout(FLOW_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'start',fp:FP_ID,is_desktop:IS_DESKTOP})});
-      var d=await r.json();
-      if(!d.ok||!d.token){toast(d.error||'Failed',true);$btnGet.disabled=false;$btnGet.innerHTML=IC.arrow+'<span>CONTINUE</span>';return}
-      localStorage.setItem(FLOW_TOKEN_KEY,d.token);
-      var rl=await fetchTimeout(GET_LINK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fp:FP_ID})});
-      var dl=await rl.json();
-      if(!dl.ok||!dl.url){toast(dl.error||'Failed get link',true);$btnGet.disabled=false;$btnGet.innerHTML=IC.arrow+'<span>CONTINUE</span>';return}
-      setInfo(IC.spinner+'<span>Redirecting...</span>');
-      setTimeout(function(){location.href=dl.url},500);
-    }catch(e){toast(e.message,true);$btnGet.disabled=false;$btnGet.innerHTML=IC.arrow+'<span>CONTINUE</span>';return}
-  }
+  if(curStep!==1)return;
+  $btnGet.disabled=true;$btnGet.innerHTML=IC.spinner+'<span>PREPARING...</span>';setInfo(IC.spinner+'<span>Preparing...</span>');
+  try{
+    var r=await fetchTimeout(FLOW_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'start',fp:FP_ID,is_desktop:IS_DESKTOP})});
+    var d=await r.json();
+    if(!d.ok||!d.token){toast(d.error||'Failed',true);$btnGet.disabled=false;$btnGet.innerHTML=IC.arrow+'<span>CONTINUE</span>';return}
+    localStorage.setItem(FLOW_TOKEN_KEY,d.token);
+    var rl=await fetchTimeout(GET_LINK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fp:FP_ID})});
+    var dl=await rl.json();
+    if(!dl.ok||!dl.url){toast(dl.error||'Failed get link',true);$btnGet.disabled=false;$btnGet.innerHTML=IC.arrow+'<span>CONTINUE</span>';return}
+    setInfo(IC.spinner+'<span>Redirecting...</span>');
+    setTimeout(function(){location.href=dl.url},500);
+  }catch(e){toast(e.message,true);$btnGet.disabled=false;$btnGet.innerHTML=IC.arrow+'<span>CONTINUE</span>'}
 };
 
 $btnNew.onclick=function(){
   if(cdInt){clearInterval(cdInt);cdInt=null}
   localStorage.removeItem(USER_K);
   localStorage.removeItem(FLOW_TOKEN_KEY);
-  curKey='';isExistingKey=false;curStep=1;
+  curKey='';curStep=1;
   resetToStart();
   setInfo('Complete the verification above to continue.');
 };
@@ -533,7 +554,7 @@ async function makeKey(){
     }
     var newKey=data.key,expMs=new Date(data.expires_at).getTime(),now=Date.now();
     localStorage.setItem(USER_K,newKey);localStorage.setItem(LAST_K,now.toString());
-    curKey=newKey;isExistingKey=true;
+    curKey=newKey;
     showKey(newKey,expMs);
     loadStats();
   }catch(e){toast(e.message,true);$btnGet.disabled=false}
@@ -622,20 +643,20 @@ async function loadStats(){
       var bar=document.createElement('div');bar.className='bar'+(j===days.length-1?' today':'');
       var lbl=document.createElement('div');lbl.className='bar-lbl';lbl.textContent=j===days.length-1?'Now':day.label.split(' ')[0];
       col.appendChild(val);col.appendChild(bar);col.appendChild(lbl);
-      (function(barEl,valEl,barH,dayData){
-        col.addEventListener('click',function(){
+      (function(colEl,dayData){
+        colEl.addEventListener('click',function(){
           var cols=chart.querySelectorAll('.bar-col');
           for(var k=0;k<cols.length;k++)cols[k].classList.remove('tapped');
-          col.classList.add('tapped');
+          colEl.classList.add('tapped');
           if(tip){
-            var rect=col.getBoundingClientRect(),chartRect=chart.getBoundingClientRect();
+            var rect=colEl.getBoundingClientRect(),chartRect=chart.getBoundingClientRect();
             tip.style.left=(rect.left-chartRect.left+rect.width/2)+'px';
             tip.textContent=dayData.label+' · '+dayData.count+' key';
             tip.classList.add('show');
             setTimeout(function(){tip.classList.remove('show')},1800);
           }
         });
-      })(bar,val,h,day);
+      })(col,day);
       chart.appendChild(col);
       (function(barEl,valEl,barH,delay){
         setTimeout(function(){barEl.style.height=barH+'px';valEl.classList.add('show')},delay);
@@ -645,7 +666,7 @@ async function loadStats(){
     if(d.today>0)msgs.push(d.today+' user getkey hari ini');
     msgs.push(d.total7+' key dalam 7 hari terakhir');
     msgs.push('Total '+((d.totalAll||0).toLocaleString('id-ID'))+' key pernah dibuat');
-    var full=msgs.join('  ·  ');
+    var full=msgs.join('  ·  ')+'  ·  ';
     var tr=document.getElementById('tickerTrack');
     tr.innerHTML='<span>'+full+'</span><span>'+full+'</span>';
   }catch(e){console.log('stats error:',e)}
