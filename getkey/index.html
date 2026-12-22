@@ -36,8 +36,11 @@ input,textarea{user-select:text}
 html,body{min-height:100%;font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 body{min-height:100dvh;overflow-x:hidden;position:relative}
 
+/* ===== FORCE HIDE ===== */
+.hidden{display:none!important}
+
 /* ===== BG LAYERS ===== */
-#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;opacity:.16;pointer-events:none}
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;opacity:.45;pointer-events:none}
 .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .aurora:before,.aurora:after{content:'';position:absolute;border-radius:50%;filter:blur(80px);opacity:.75;animation:auroraMove 16s ease-in-out infinite alternate}
 .aurora:before{width:80vw;height:80vw;background:radial-gradient(circle,rgba(124,58,237,.45),transparent 68%);left:-24vw;top:-26vw}
@@ -46,7 +49,7 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
 .aurora4{position:absolute;width:55vw;height:55vw;border-radius:50%;filter:blur(80px);opacity:.5;background:radial-gradient(circle,rgba(139,92,246,.42),transparent 68%);right:5vw;top:-8vh;animation:auroraMove 24s ease-in-out infinite alternate}
 @keyframes auroraMove{0%{transform:translate(0,0) scale(1)}100%{transform:translate(6vw,5vh) scale(1.18)}}
 
-.spotlight{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,20%),rgba(124,58,237,.09),transparent 65%);transition:background .15s ease-out}
+.spotlight{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,20%),rgba(124,58,237,.09),transparent 65%)}
 .gridwash{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(124,58,237,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,.05) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse at 50% 40%,black,transparent 78%)}
 
 /* ===== LAYOUT ===== */
@@ -62,15 +65,13 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
 .brand-txt{font:800 17px var(--display);letter-spacing:.6px;line-height:1}
 .brand-sub{font-size:8px;font-weight:800;letter-spacing:2.4px;color:var(--muted);margin-top:4px;text-transform:uppercase}
 
-/* ===== STATUS PULSE (2 SPAN - RELIABLE) ===== */
+/* ===== PULSE DOT (BOX-SHADOW ONLY) ===== */
 .status{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.22);color:#059669;font-size:8.5px;font-weight:900;letter-spacing:1px;white-space:nowrap}
-.dot-wrap{position:relative;width:9px;height:9px;flex-shrink:0}
-.dot-core{position:absolute;inset:1px;border-radius:50%;background:var(--green)}
-.dot-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--green);animation:dotPulse 1.8s ease-out infinite}
-@keyframes dotPulse{0%{transform:scale(.5);opacity:.95}100%{transform:scale(2.4);opacity:0}}
+.pulse-dot{width:9px;height:9px;border-radius:50%;background:var(--green);position:relative;flex-shrink:0;animation:boxPulse 1.6s ease-out infinite}
+@keyframes boxPulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.65)}70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 9px rgba(16,185,129,0)}}
 .status.off{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.24);color:var(--red)}
-.status.off .dot-core{background:var(--red)}
-.status.off .dot-ring{border-color:var(--red)}
+.status.off .pulse-dot{background:var(--red);animation:boxPulseRed 1.6s ease-out infinite}
+@keyframes boxPulseRed{0%{box-shadow:0 0 0 0 rgba(239,68,68,.65)}70%{box-shadow:0 0 0 9px rgba(239,68,68,0)}100%{box-shadow:0 0 0 9px rgba(239,68,68,0)}}
 
 /* ===== INTRO ===== */
 .intro{width:100%;text-align:center;padding:8px 4px 2px;position:relative}
@@ -91,15 +92,11 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
 .steps{display:flex;justify-content:center;gap:7px;margin-bottom:16px}
 .step-dot{width:38px;height:4px;border-radius:3px;background:rgba(124,58,237,.14);transition:.35s;position:relative;overflow:hidden}
 .step-dot.on{background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 12px var(--glow-v)}
-.step-dot.on:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:barShine 1.6s linear infinite}
-@keyframes barShine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 .step-dot.done{background:var(--green);box-shadow:0 0 10px rgba(16,185,129,.35)}
 
 /* ===== KEY BOX ===== */
 .key-box{background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(243,241,255,.72));border:1px solid var(--line);border-radius:18px;padding:18px 14px 15px;margin-bottom:12px;position:relative;overflow:hidden;transition:.4s;display:flex;flex-direction:column;align-items:center}
 .key-box.active{border-color:rgba(16,185,129,.34);box-shadow:0 0 34px rgba(16,185,129,.13),inset 0 0 0 1px rgba(16,185,129,.06)}
-.key-box.active:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(16,185,129,.12) 50%,transparent 70%);animation:scanSweep 2.4s linear infinite;pointer-events:none}
-@keyframes scanSweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 .key-label{display:flex;justify-content:center;align-items:center;gap:7px;color:var(--muted);font:800 8px var(--display);letter-spacing:2px;margin-bottom:10px;text-transform:uppercase;width:100%}
 .key-label:before{content:'';width:7px;height:7px;border:1.5px solid var(--violet-soft);border-radius:2px;transform:rotate(45deg)}
 .term{font:10px var(--mono);color:var(--violet);text-align:left;padding:0 6px;overflow:hidden;width:100%;transition:.3s}
@@ -131,16 +128,13 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
 .turnstile-box *{max-width:100%!important}
 
 /* ===== BUTTONS ===== */
-.btn{width:100%;padding:15px;border-radius:13px;border:1px solid transparent;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:900;letter-spacing:1px;transition:transform .18s,box-shadow .25s,filter .2s;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn{width:100%;padding:15px;border-radius:13px;border:1px solid transparent;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:900;letter-spacing:1px;transition:transform .18s,box-shadow .25s;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn svg{width:15px;height:15px}
 .btn-primary{background:linear-gradient(105deg,var(--violet),var(--violet2) 55%,var(--cyan));color:#fff;display:none;box-shadow:0 10px 30px var(--glow-v)}
-.btn-primary:hover{box-shadow:0 14px 42px rgba(124,58,237,.32)}
-.btn-primary:after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .6s}
-.btn-primary:hover:after{left:100%}
 .btn-copy{background:linear-gradient(110deg,#059669,#10b981);color:#fff;display:none;margin-top:8px;box-shadow:0 8px 24px rgba(16,185,129,.22)}
-.btn-ghost{background:rgba(255,255,255,.6);border:1px solid var(--line2);color:var(--violet);margin-top:8px;display:none;box-shadow:none}
+.btn-ghost{background:rgba(255,255,255,.6);border:1px solid var(--line2);color:var(--violet);margin-top:8px;display:none}
 .btn-ghost:hover{background:#fff;box-shadow:0 8px 24px var(--glow-v)}
 .info-txt{color:var(--muted);font-size:10px;margin-top:10px;line-height:1.6;min-height:32px;font-weight:600;padding:0 4px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
 .info-txt svg{width:13px;height:13px;flex-shrink:0}
@@ -182,14 +176,13 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
 .chart-tip{position:absolute;top:-2px;left:50%;transform:translateX(-50%) translateY(-100%);background:var(--ink);color:#fff;font:700 8.5px var(--mono);padding:5px 9px;border-radius:7px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;z-index:5}
 .chart-tip.show{opacity:1}
 
-/* ===== TICKER (FIXED - NO CUT) ===== */
-.ticker{margin-top:12px;padding:9px 12px;border-radius:10px;background:rgba(124,58,237,.055);border:1px solid var(--line);overflow:hidden;position:relative;display:flex;align-items:center;gap:8px}
+/* ===== TICKER ===== */
+.ticker{margin-top:12px;padding:9px 12px;border-radius:10px;background:rgba(124,58,237,.055);border:1px solid var(--line);overflow:hidden;position:relative;display:flex;align-items:center;gap:8px;min-height:38px}
 .ticker-ico{display:flex;align-items:center;color:var(--violet);flex-shrink:0}
 .ticker-ico svg{width:14px;height:14px}
-.ticker-view{flex:1;overflow:hidden;position:relative;height:16px}
-.ticker-track{display:inline-flex;white-space:nowrap;will-change:transform;animation:marquee 18s linear infinite}
+.ticker-view{flex:1;overflow:hidden;position:relative;height:18px}
+.ticker-track{display:flex;white-space:nowrap;will-change:transform}
 .ticker-track span{font-size:9.5px;font-weight:700;color:var(--ink2);padding-right:40px}
-@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
 /* ===== FOOTER ===== */
 .foot{width:100%;text-align:center;padding:6px 4px 2px}
@@ -230,7 +223,6 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
 .maint-block h2{font-size:20px;font-weight:900;color:var(--red);margin-bottom:10px}
 .maint-block p{font-size:14px;color:var(--muted);line-height:1.6}
 
-/* ===== RESPONSIVE ===== */
 @media(max-width:380px){
   .wrap{padding-left:10px;padding-right:10px;gap:14px}
   .card{padding:18px 13px 16px;border-radius:22px}
@@ -240,12 +232,9 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
   .chart{height:84px;gap:4px}
   .bar-lbl{font-size:6.5px}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
+/* NO prefers-reduced-motion - animasi dipaksa jalan */
 </style>
 </head>
-
 <body>
 <canvas id="bgCanvas"></canvas>
 <div class="aurora"><div class="aurora3"></div><div class="aurora4"></div></div>
@@ -305,7 +294,7 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
       </div>
     </div>
     <div class="status" id="statusBadge">
-      <span class="dot-wrap"><span class="dot-ring"></span><span class="dot-core"></span></span>
+      <span class="pulse-dot"></span>
       <span id="statusText">ONLINE</span>
     </div>
   </header>
@@ -367,7 +356,7 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
     <div class="act-head">
       <div class="act-title">Getkey Activity</div>
       <div class="live-pill">
-        <span class="dot-wrap"><span class="dot-ring"></span><span class="dot-core"></span></span>
+        <span class="pulse-dot"></span>
         LIVE
       </div>
     </div>
@@ -385,7 +374,7 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
       </span>
       <div class="ticker-view">
-        <div class="ticker-track" id="tickerTrack"><span id="tickerTxt">Memuat aktivitas terbaru...</span><span>Memuat aktivitas terbaru...</span></div>
+        <div class="ticker-track" id="tickerTrack"><span id="tickerTxt">Memuat aktivitas terbaru...</span></div>
       </div>
     </div>
   </section>
@@ -413,18 +402,23 @@ body{min-height:100dvh;overflow-x:hidden;position:relative}
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onloadTurnstile" async defer></script>
 <script>
-/* ===== BG CANVAS PARTIKEL ===== */
+/* ===== BG CANVAS PARTIKEL (LEBIH JELAS) ===== */
 (function(){
   var c=document.getElementById('bgCanvas'),ctx=c.getContext('2d'),pts=[],W,H;
   function rs(){W=c.width=innerWidth;H=c.height=innerHeight}
   rs();addEventListener('resize',rs);
-  for(var i=0;i<35;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.5});
+  for(var i=0;i<45;i++)pts.push({
+    x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,
+    r:Math.random()*2.2+.8,
+    col:Math.random()>.5?'rgba(124,58,237,.9)':'rgba(6,182,212,.85)'
+  });
   function draw(){
     ctx.clearRect(0,0,W,H);
     for(var i=0;i<pts.length;i++){
       var p=pts[i];p.x+=p.vx;p.y+=p.vy;
       if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fillStyle='rgba(124,58,237,.55)';ctx.fill();
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fillStyle=p.col;ctx.fill();
     }
     requestAnimationFrame(draw);
   }
@@ -472,16 +466,40 @@ function toast(msg,isErr){
 function setInfo(html){$infoTxt.innerHTML=html}
 async function fetchTimeout(url,opts,ms){var controller=new AbortController();var id=setTimeout(function(){controller.abort()},ms||15000);try{var r=await fetch(url,Object.assign({},opts,{signal:controller.signal}));return r}finally{clearTimeout(id)}}
 
+/* ===== FORCE HIDE CONTINUE ===== */
+function hideContinue(){
+  $btnGet.style.display='none';
+  $btnGet.classList.add('hidden');
+  $btnGet.disabled=true;
+}
+function showContinue(){
+  $btnGet.classList.remove('hidden');
+  $btnGet.style.display='flex';
+  $btnGet.disabled=false;
+}
+
 /* ===== TURNSTILE ===== */
 window.onloadTurnstile=function(){renderTS()};
 function renderTS(){var el=document.getElementById('cf-turnstile');if(window.turnstile&&el&&tsWidget===null){tsWidget=turnstile.render('#cf-turnstile',{sitekey:atob(_sk),callback:tsOK,theme:'light'})}}
-function tsOK(token){curToken=token||'';if(curStep===1){$turnstileBox.style.display='none';$btnGet.style.display='flex';setInfo(IC.check+'<span>Verification complete. Click CONTINUE.</span>')}else if(curStep===2){$turnstileBox.style.display='none';setInfo(IC.check+'<span>Final verification complete!</span>');doGen()}}
+function tsOK(token){
+  curToken=token||'';
+  if(curStep===1){
+    $turnstileBox.style.display='none';
+    showContinue();
+    setInfo(IC.check+'<span>Verification complete. Click CONTINUE.</span>');
+  }else if(curStep===2){
+    $turnstileBox.style.display='none';
+    hideContinue();
+    setInfo(IC.check+'<span>Final verification complete!</span>');
+    doGen();
+  }
+}
 
 function resetToStart(){
   curStep=1;curToken='';
   $step1.className='step-dot on';$step2.className='step-dot';
   $turnstileBox.style.display='flex';
-  $btnGet.style.display='none';$btnGet.disabled=false;
+  hideContinue();
   $btnGet.innerHTML=IC.arrow+'<span>CONTINUE</span>';
   $btnCopy.style.display='none';$btnNew.style.display='none';
   $keyBox.classList.remove('active');
@@ -493,14 +511,14 @@ function resetToStart(){
 }
 
 /* ===== CONFIG CHECK ===== */
-async function checkMaintenanceAndBroadcast(){try{var r=await fetchTimeout(CONFIG_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'check'})});var d=await r.json();if(!d.ok)return;var m=d.maintenance||{},b=d.broadcast||null;if(m.maintenance===true&&m.apply_web===true){var msg=m.message||'Server sedang maintenance, coba lagi nanti.';document.getElementById('maintBlockMsg').textContent=msg;document.getElementById('maintBlock').classList.add('show');$status.className='status off';$statusTxt.textContent='MAINTENANCE';document.getElementById('bgMaintMsg').textContent=msg;document.getElementById('bgMaint').classList.add('show');if($turnstileBox)$turnstileBox.style.display='none';if($btnGet)$btnGet.style.display='none';if($btnCopy)$btnCopy.style.display='none';if($btnNew)$btnNew.style.display='none'}else{document.getElementById('maintBlock').classList.remove('show');$status.className='status';$statusTxt.textContent='ONLINE';document.getElementById('bgMaint').classList.remove('show')}if(b&&b.title){document.getElementById('bgBcastTitle').textContent=b.title||'PENGUMUMAN';document.getElementById('bgBcastMsg').textContent=b.message||'';document.getElementById('bgBcast').classList.add('show')}else{document.getElementById('bgBcast').classList.remove('show')}}catch(e){console.log('check config error:',e)}}
+async function checkMaintenanceAndBroadcast(){try{var r=await fetchTimeout(CONFIG_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'check'})});var d=await r.json();if(!d.ok)return;var m=d.maintenance||{},b=d.broadcast||null;if(m.maintenance===true&&m.apply_web===true){var msg=m.message||'Server sedang maintenance, coba lagi nanti.';document.getElementById('maintBlockMsg').textContent=msg;document.getElementById('maintBlock').classList.add('show');$status.className='status off';$statusTxt.textContent='MAINTENANCE';document.getElementById('bgMaintMsg').textContent=msg;document.getElementById('bgMaint').classList.add('show');if($turnstileBox)$turnstileBox.style.display='none';hideContinue();if($btnCopy)$btnCopy.style.display='none';if($btnNew)$btnNew.style.display='none'}else{document.getElementById('maintBlock').classList.remove('show');$status.className='status';$statusTxt.textContent='ONLINE';document.getElementById('bgMaint').classList.remove('show')}if(b&&b.title){document.getElementById('bgBcastTitle').textContent=b.title||'PENGUMUMAN';document.getElementById('bgBcastMsg').textContent=b.message||'';document.getElementById('bgBcast').classList.add('show')}else{document.getElementById('bgBcast').classList.remove('show')}}catch(e){console.log('check config error:',e)}}
 
 /* ===== SESSION ===== */
 async function checkSession(){
   var flowToken=localStorage.getItem(FLOW_TOKEN_KEY);
-  if(flowToken){try{var r=await fetchTimeout(FLOW_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'verify',fp:FP_ID,token:flowToken,referrer:document.referrer||"",is_desktop:IS_DESKTOP})});var d=await r.json();if(d.ok){localStorage.removeItem(FLOW_TOKEN_KEY);curStep=2;$step1.className='step-dot done';$step2.className='step-dot on';$turnstileBox.style.display='flex';$btnGet.style.display='none';$btnCopy.style.display='none';$btnNew.style.display='none';setInfo(IC.lock+'<span>Complete the final verification to get your key.</span>');if(window.turnstile){if(tsWidget!==null)turnstile.reset(tsWidget);else renderTS()}return}else{if(d.error&&d.error.indexOf("Too fast")===-1)localStorage.removeItem(FLOW_TOKEN_KEY)}}catch(e){}}
+  if(flowToken){try{var r=await fetchTimeout(FLOW_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'verify',fp:FP_ID,token:flowToken,referrer:document.referrer||"",is_desktop:IS_DESKTOP})});var d=await r.json();if(d.ok){localStorage.removeItem(FLOW_TOKEN_KEY);curStep=2;$step1.className='step-dot done';$step2.className='step-dot on';$turnstileBox.style.display='flex';hideContinue();$btnCopy.style.display='none';$btnNew.style.display='none';setInfo(IC.lock+'<span>Complete the final verification to get your key.</span>');if(window.turnstile){if(tsWidget!==null)turnstile.reset(tsWidget);else renderTS()}return}else{if(d.error&&d.error.indexOf("Too fast")===-1)localStorage.removeItem(FLOW_TOKEN_KEY)}}catch(e){}}
   var existingKey=localStorage.getItem(USER_K);
-  if(existingKey){try{var r2=await fetchTimeout(EXISTING_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:existingKey})});var d2=await r2.json();if(d2.ok&&d2.expires_at){var expMs=new Date(d2.expires_at).getTime();curKey=existingKey;showKey(existingKey,expMs);return}}catch(e){}localStorage.removeItem(USER_K)}
+  if(existingKey){try{var r2=await fetchTimeout(EXISTING_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:existingKey})});var d2=await r2.json();if(d2.ok&&d2.expires_at){var expMs=new Date(d2.expires_at).getTime();curKey=existingKey;curStep=2;showKey(existingKey,expMs);return}}catch(e){}localStorage.removeItem(USER_K)}
 }
 
 /* ===== BUTTON FLOW (CONTINUE CUMA STEP 1) ===== */
@@ -554,7 +572,7 @@ async function makeKey(){
     }
     var newKey=data.key,expMs=new Date(data.expires_at).getTime(),now=Date.now();
     localStorage.setItem(USER_K,newKey);localStorage.setItem(LAST_K,now.toString());
-    curKey=newKey;
+    curKey=newKey;curStep=2;
     showKey(newKey,expMs);
     loadStats();
   }catch(e){toast(e.message,true);$btnGet.disabled=false}
@@ -571,7 +589,7 @@ function typeKey(full,cb){
 function showKey(key,expiresAt){
   setInfo(IC.check+'<span>Key active. Copy & paste into the BAGASXIT app.</span>');
   $turnstileBox.style.display='none';
-  $btnGet.style.display='none';
+  hideContinue();
   $btnCopy.style.display='flex';
   $btnCopy.innerHTML=IC.copy+'<span>COPY KEY</span>';
   $btnNew.style.display='flex';
@@ -667,9 +685,41 @@ async function loadStats(){
     msgs.push(d.total7+' key dalam 7 hari terakhir');
     msgs.push('Total '+((d.totalAll||0).toLocaleString('id-ID'))+' key pernah dibuat');
     var full=msgs.join('  ·  ')+'  ·  ';
-    var tr=document.getElementById('tickerTrack');
-    tr.innerHTML='<span>'+full+'</span><span>'+full+'</span>';
+    startTicker(full);
   }catch(e){console.log('stats error:',e)}
+}
+
+/* ===== JS TICKER (PASTI GERAK, GAK NGANDELIN CSS) ===== */
+var tickerRAF=null,tickerText='',tickerOffset=0,tickerWidth=0,tickerPaused=false;
+function startTicker(text){
+  if(tickerRAF){cancelAnimationFrame(tickerRAF);tickerRAF=null}
+  tickerText=text;
+  var tr=document.getElementById('tickerTrack');
+  var view=tr.parentElement;
+  tr.innerHTML='<span>'+text+'</span><span>'+text+'</span>';
+  tickerOffset=0;
+  // ukur lebar setelah DOM update
+  requestAnimationFrame(function(){
+    tickerWidth=tr.scrollWidth/2;
+    var viewW=view.clientWidth;
+    if(tickerWidth<=viewW){
+      // teks pendek → gak perlu scroll, tapi tetap jalan pelan
+      tickerWidth=viewW;
+    }
+    tickerRAF=requestAnimationFrame(tickTicker);
+  });
+}
+var tickerLast=0;
+function tickTicker(ts){
+  if(!tickerLast)tickerLast=ts;
+  var dt=ts-tickerLast;tickerLast=ts;
+  if(!tickerPaused && tickerText){
+    tickerOffset+=dt*0.045;
+    if(tickerOffset>=tickerWidth)tickerOffset=0;
+    var tr=document.getElementById('tickerTrack');
+    if(tr)tr.style.transform='translateX(-'+tickerOffset+'px)';
+  }
+  tickerRAF=requestAnimationFrame(tickTicker);
 }
 
 document.querySelectorAll('.stat').forEach(function(card){
